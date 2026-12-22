@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Nemotron Studio">
+<title>SmartNews | Admin</title>
+<meta name="description" content="SmartNews administration panel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="header-inner container">
+    <a href="/" class="logo">SmartNews Admin</a>
+    <nav class="nav-links">
+      <a href="/">View Site</a>
+      <a href="#" id="logout-btn" style="display:none;">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<div class="admin-wrap">
+  <div class="admin-card admin-login" id="admin-login">
+    <h1 style="font-family:var(--font-heading); font-size:24px; margin-bottom:20px;">Sign In</h1>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+  </div>
+
+  <div class="admin-card hidden" id="admin-app">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <h1 style="font-family:var(--font-heading); font-size:24px;">Articles</h1>
+      <button class="btn" id="new-article-btn">New Article</button>
+    </div>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Category</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="articles-tbody">
+        <!-- Rows injected by main.js -->
+      </tbody>
+    </table>
+
+    <section id="editor-section" class="hidden">
+      <h2 style="font-family:var(--font-heading); font-size:20px; margin-bottom:16px;">Article Editor</h2>
+      <form id="article-form">
+        <input type="hidden" id="article-id">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="edit-title" required placeholder="e.g. New AI Model Released">
+        </div>
+        <div class="form-group">
+          <label>Slug</label>
+          <input type="text" id="edit-slug" required placeholder="e.g. new-ai-model-released">
+          <p style="font-size:12px; color:var(--ink-secondary); margin-top:4px;">URL-friendly identifier, no spaces.</p>
+        </div>
+        <div class="form-group">
+          <label>Excerpt</label>
+          <textarea id="edit-excerpt" rows="3" placeholder="Short summary for listings and SEO"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Cover Image URL</label>
+          <input type="url" id="edit-cover" placeholder="https://images.unsplash.com/...">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="edit-category" value="Technology">
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="edit-author" value="SmartNews Editorial">
+        </div>
+        <div class="form-group">
+          <label>Content (HTML)</label>
+          <textarea id="edit-content" required placeholder="Article body content..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="edit-status">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Save Article</button>
+        <button type="button" class="btn" style="background:#6b7280; color:#fff;" onclick="cancelEditor()">Cancel</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>SmartNews &bull; Technology news and announcements</p>
+    <p style="margin-top:8px;">Crafted in Nemotron Studio</p>
+  </div>
+</footer>
+
+<script type="module" src="/main.js"></script>
+
+<!-- Built with Nemotron Studio -->
+<div data-nemotron-studio-signature="true" style="display:flex;justify-content:center;align-items:center;padding:18px 16px 26px;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;">
+  <span style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:0.01em;color:rgba(120,126,138,0.92);background:rgba(128,128,128,0.08);border:1px solid rgba(128,128,128,0.2);backdrop-filter:blur(6px);">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+      <circle cx="12" cy="12" r="2.5"></circle>
+    </svg>
+    <span>Crafted in <strong style="font-weight:600;color:inherit;">Nemotron Studio</strong></span>
+  </span>
+</div>
+</body>
+</html>
